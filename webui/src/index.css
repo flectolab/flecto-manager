@@ -10,3 +10,42 @@
   --color-brand-sky: #0ea5e9;
   --color-brand-dark: #0f172a;
 }
+
+
+@layer components {
+  /* Last cell of a row in a ScrollableTable, kept in view while the others slide
+     under it. Row backgrounds are translucent, so the cell paints an opaque
+     surface first, then the background of its row again on top of it. */
+  .sticky-actions {
+    position: sticky;
+    right: 0;
+    z-index: 10;
+    background-color: inherit;
+    /* Set here rather than on ::before: the dark variant cannot match a pseudo-element. */
+    --sticky-surface: var(--color-white);
+
+    @variant dark {
+      --sticky-surface: var(--color-slate-800);
+    }
+  }
+
+  .sticky-actions::before,
+  .sticky-actions::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .sticky-actions::before {
+    background-color: var(--sticky-surface);
+  }
+
+  .sticky-actions::after {
+    background-color: inherit;
+  }
+
+  [data-overflowing='true'] .sticky-actions::before {
+    box-shadow: -8px 0 10px -8px rgb(15 23 42 / 0.35);
+  }
+}
