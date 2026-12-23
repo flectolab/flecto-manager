@@ -23,6 +23,7 @@ import { ReloadButton } from '../components/ReloadButton'
 import { SortableHeader, parseSortsFromUrl, serializeSortsToUrl } from '../components/SortableHeader'
 import { DraftBadge, ConfirmModal } from '../components/redirects'
 import { PathCell } from '../components/PathCell'
+import { ScrollableTable } from '../components/ScrollableTable'
 import { OverlayLoader } from '../components/OverlayLoader'
 
 const PAGE_SIZE = 20
@@ -611,9 +612,9 @@ export function Pages() {
       </div>
 
       <div className="rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden">
-        <table className="w-full">
-          <thead className="bg-slate-50 dark:bg-slate-700/50">
-            <tr>
+        <ScrollableTable>
+          <thead>
+            <tr className="bg-slate-50 dark:bg-slate-700/50">
               <th className="px-6 py-3 text-left">
                 <span className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                   Status
@@ -636,7 +637,7 @@ export function Pages() {
               <th className="px-6 py-3 text-left">
                 <SortableHeader label="Updated" column="updatedAt" currentSorts={currentSorts} onSort={handleSort} />
               </th>
-              <th className="px-6 py-3 text-right text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+              <th className="sticky-actions px-6 py-3 text-right text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 Actions
               </th>
             </tr>
@@ -673,7 +674,7 @@ export function Pages() {
                     <td className="px-6 py-4 whitespace-nowrap text-slate-600 dark:text-slate-400">
                       <RelativeTime date={pageItem.updatedAt} />
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-right">
+                    <td className="sticky-actions px-6 py-4 whitespace-nowrap text-right">
                       <div className="flex items-center justify-end gap-2">
                         {canWrite && changeType && (
                           <button
@@ -717,7 +718,7 @@ export function Pages() {
               })
             )}
           </tbody>
-        </table>
+        </ScrollableTable>
 
         {totalPages > 1 && (
           <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between">
